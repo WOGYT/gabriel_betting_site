@@ -1,0 +1,271 @@
+/* --- VARIABLES ET THÈME --- */
+:root {
+    --bg-body: #f8efe8;
+    --bg-page: #ffffff;
+    --bg-card: #ffffff;
+    --bg-gradient: radial-gradient(circle at top right, #defffe, #f0fcfd 40%);
+    --primary-red: #337dcc;
+    --primary-red-hover: #298dac;
+    --text-dark: #222222;
+    --text-gray-medium: #888888;
+    --text-gray-light: #555555;
+    --border-color: #e0e0e0;
+    --shadow-light: 0 4px 15px rgba(0,0,0,0.02);
+    --shadow-card: 0 10px 30px rgba(0,0,0,0.08);
+    --font-main: 'Inter', sans-serif;
+    --font-title: 'Playfair Display', serif;
+}
+
+/* --- RESET & BASE --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+.container { max-width: 1200px; width: 100%; display: flex; flex-direction: column; gap: 20px; }
+
+/* --- HEADER ET NAVIGATION --- */
+.navbar {
+    background-color: var(--bg-page);
+    border-radius: 20px;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-light);
+}
+.logo-area { display: flex; flex-direction: column; }
+.logo-subtitle { font-size: 0.65rem; color: var(--primary-red); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.logo-title { font-family: var(--font-title); font-size: 1.4rem; margin: 5px 0; }
+.nav-links { display: flex; gap: 10px; align-items: center; }
+.nav-btn {
+    background: none; border: none;
+    padding: 10px 18px; border-radius: 30px;
+    font-family: var(--font-main); font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; color: var(--text-gray-light); transition: all 0.3s;
+}
+.nav-btn.active { background-color: var(--primary-red); color: #fff; }
+.nav-btn:hover:not(.active) { background-color: #f0f0f0; color: var(--text-dark); }
+
+/* --- CONTENU PRINCIPAL --- */
+.main-content {
+    background: var(--bg-page);
+    border-radius: 20px;
+    padding: 80px 60px;
+    flex-grow: 1;
+    box-shadow: var(--shadow-light);
+    min-height: 600px;
+}
+.tab-content { display: none; max-width: 900px; width: 100%; }
+.tab-content.active-tab { display: block; animation: fadeIn 0.4s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* TYPOGRAPHIE HERO */
+.section-subtitle { font-size: 0.75rem; color: var(--primary-red); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+.hero-title { font-family: var(--font-title); font-size: 3.8rem; line-height: 1.1; margin: 20px 0 30px 0; color: #1a1a1a; }
+.hero-text { font-size: 1.05rem; line-height: 1.6; color: var(--text-gray-light); margin-bottom: 20px; }
+.hero-buttons { display: flex; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+
+/* BOUTONS GENERIQUES */
+.btn { padding: 12px 24px; border-radius: 30px; font-family: var(--font-main); font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: all 0.3s; }
+.btn-primary { background-color: var(--primary-red); color: #fff; border: none; }
+.btn-primary:hover { background-color: var(--primary-red-hover); }
+.btn-outline { background-color: var(--bg-page); color: var(--text-dark); border: 1px solid var(--border-color); }
+.btn-outline:hover { border-color: var(--text-dark); }
+
+/* --- NOUVELLE GRILLE DE STATISTIQUES GLOBALES --- */
+.stats-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+/* STYLE DES CARTES STATISTIQUES (Inspiré par l'image de référence) */
+.stat-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid #f2f2f2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+}
+.stat-card-title {
+    font-size: 0.7rem;
+    color: var(--text-gray-medium);
+    text-transform: uppercase;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+.stat-card-value {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* --- GRILLE DE PARIS (Inspirée par l'image) --- */
+.betting-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* STYLE DES CARTES DE PARI INDIVIDUEL */
+.bet-card {
+    background: var(--bg-card);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s ease;
+    border: 1px solid #eeeeee;
+}
+.bet-card:hover { transform: translateY(-5px); }
+
+/* En-tête de la carte de pari */
+.bet-header {
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+.bet-name {
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    color: #1a1a1a;
+    display: block;
+}
+.bet-category {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--primary-red);
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Ligne de côtes */
+.odds-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Boîte de côte */
+.odd-box {
+    flex: 1;
+    background: #fdfdfd;
+    border: 1.5px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.odd-box:hover {
+    border-color: var(--primary-red);
+    background: #fffafa;
+}
+.odd-label {
+    font-size: 0.75rem;
+    color: #888888;
+    display: block;
+    margin-bottom: 3px;
+}
+.odd-value {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #222222;
+}
+
+/* Zone d'actions administratives */
+.admin-actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px dashed #eeeeee;
+    padding-top: 15px;
+}
+.btn-edit-cote {
+    font-size: 0.8rem;
+    background: #f0f0f0;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-main);
+    color: var(--text-gray-light);
+    font-weight: 600;
+}
+.btn-edit-cote:hover { background: #e0e0e0; color: var(--text-dark); }
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+
+.login-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #444;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #eee;
+    border-radius: 10px;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #298dac;
+    outline: none;
+}
+
+.login-submit-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #337dac; /* Le rouge de ta campagne */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.login-submit-btn:active {
+    transform: scale(0.98);
+}
+
+.loader { text-align: center; color: var(--text-gray-light); font-style: italic; grid-column: 1 / -1; }

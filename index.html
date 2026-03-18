@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obrasier Paris</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="navbar">
+            <div class="logo-area">
+                <span class="logo-subtitle">PLATEFORME LUDIQUE DE PARIS FICTFS</span>
+                <h1 class="logo-title">Obrasier Paris</h1>
+                <span class="logo-desc">Saint-Jean d'Angély - Nice · Saison 2026</span>
+            </div>
+            <nav class="nav-links">
+                <button class="nav-btn active" id="btn-presentation" onclick="switchTab('presentation')">Présentation</button>
+                <button class="nav-btn" id="btn-betting" onclick="switchTab('betting')">Côtes & Paris</button>
+                <button class="nav-btn">Statistiques</button>
+                <button class="nav-btn" id="btn-connection" onclick="switchTab('connection')">Connection</button>
+                <button class="nav-btn" id="btn-signup" onclick="switchTab('signup')">Sign up</button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            
+            <section id="presentation" class="tab-content active-tab">
+                <span class="section-subtitle">VOS PARIS · NOTRE OBRASIER </span>
+                <h2 class="hero-title">Le Obraiser betting webite</h2>
+                <p class="hero-text">
+                    Marre de devoir toujours attendre un homme qui ne vient jamais ? Marre de subir les mensonges quotidiens, les fausses joies, les fausses peines ? Ici, nous transformont la déception en jeu, et nous quantifions l'incertains. Mettre des côtes, parier, et voir l'avenir se réaliser.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="switchTab('betting')">Voir les côtes du jour</button>
+                    <button class="btn btn-outline">Regarder le bilan Obrasier 2026</button>
+                </div>
+            </section>
+
+<section id="betting" class="tab-content" style="display:none;">
+                <span class="section-subtitle">DASHBOARD</span>
+                <h2 class="hero-title">Plateforme Officielle</h2>
+
+                <div id="dashboard-stats-container" class="stats-cards-grid">
+                    <p class="loader">Chargement des statistiques globales...</p>
+                </div>
+
+                <h2 class="hero-title" style="margin-top: 60px;">Parier en direct</h2>
+                
+                <div id="betting-grid-container" class="betting-grid">
+                    <div class="loader">Connexion à la base de données...</div>
+                </div>
+            </section>
+    <section id="connection" class="tab-content" style="display: none;">
+    <div class="login-container">
+        <div class="login-card">
+            <h2>Se connecter</h2>
+            <br></br>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Identifiant</label>
+                    <input type="text" id="admin-user" placeholder="Nom d'utilisateur" required>
+                </div>
+                <div class="input-group">
+                    <label>Mot de passe</label>
+                    <input type="text" id="admin-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="login-submit-btn">Se connecter</button>
+            </form>
+            <p id="login-msg" style="margin-top: 15px; font-size: 0.9em;"></p>
+        </div>
+    </div>
+</section>
+<section id="signup" class="tab-content" style="display: none;">
+    <div class="login-container">
+        <div class="login-card">
+            <h2>Créer un compte</h2>
+            <br></br>
+            <form id="signup-form">
+                <div class="input-group">
+                    <label>Choisir un identifiant</label>
+                    <input type="text" id="signup-user" placeholder="Ex: Gabriel_75" required>
+                </div>
+                <div class="input-group">
+                    <label>Mot de passe</label>
+                    <input type="text" id="signup-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="login-submit-btn" style="background-color: #298dac;">S'inscrire</button>
+            </form>
+            <p id="signup-msg" style="margin-top: 15px; font-size: 0.9em;"></p>
+            <button onclick="switchTab('connection')" style="background:none; border:none; color:#337dac; cursor:pointer; text-decoration:underline;">Retour à la connexion</button>
+        </div>
+    </div>
+</section>
+
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
